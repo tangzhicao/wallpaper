@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraMotion 动态壁纸展厅</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Passcode Login Gate -->
+  <div class="login-gate" id="loginGate">
+    <form class="login-card" id="loginForm" autocomplete="off">
+      <div class="login-logo">A</div>
+      <div class="login-title" id="loginTitle">AuraMotion 动态壁纸展厅</div>
+      <div class="login-sub" id="loginHint">请输入访问口令进入动态壁纸展厅</div>
+      <input
+        type="password"
+        id="passcodeInput"
+        class="login-input"
+        placeholder="输入访问口令"
+        autofocus
+      />
+      <label class="login-remember">
+        <input type="checkbox" id="rememberMe" checked />
+        <span>在此设备记住登录状态</span>
+      </label>
+      <button type="submit" class="login-btn">进入壁纸展厅</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+
+  <!-- Main Gallery App -->
+  <div class="app hidden" id="galleryApp">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="brand">
+          <div class="brand-badge">A</div>
+          <div>
+            <div class="brand-name" id="siteName">AuraMotion 动态壁纸展厅</div>
+            <div class="brand-sub" id="siteSubtitle">2560 × 1600 · 60fps 原画级动态壁纸精选</div>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button class="ghost-btn" id="contactBtn">联系部署</button>
+          <button class="ghost-btn" id="logoutBtn">锁定退出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1>精选高清动态壁纸库</h1>
+          <p>鼠标悬停即可实时预览动态效果，点击任意卡片进入影院级全屏预览。</p>
+        </div>
+        <div class="stats" id="statsBar"></div>
+      </section>
+
+      <div class="toolbar">
+        <div class="tabs" id="categoryTabs"></div>
+        <input type="search" class="search-input" id="searchInput" placeholder="搜索壁纸名称、编号或风格..." />
+      </div>
+
+      <section class="grid" id="galleryGrid"></section>
+      <div class="empty-state" id="emptyState">没有找到匹配的壁纸，换个关键词试试吧。</div>
+    </main>
+
+    <footer>
+      所有展示视频为轻量网页流畅预览版；实际部署提供 2560 × 1600 · 60fps 高码率无缝循环原片。
+    </footer>
+  </div>
+
+  <!-- Full Preview Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-box">
+      <div class="modal-video-wrap">
+        <video id="modalVideo" controls loop muted playsinline autoplay></video>
+        <button class="modal-nav modal-prev" id="prevBtn" title="上一张">‹</button>
+        <button class="modal-nav modal-next" id="nextBtn" title="下一张">›</button>
+        <button class="modal-close" id="closeModalBtn" title="关闭">×</button>
+      </div>
+      <div class="modal-footer">
+        <div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-desc" id="modalDesc"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-btn" id="copyCodeBtn">复制壁纸编号</button>
+          <button class="primary-btn" id="wantBtn">我想要这款 · 联系部署</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="contact-card">
+      <h3 id="contactTitle">联系我帮你一键部署</h3>
+      <div class="contact-row"><span>微信号</span><strong id="contactWechat"></strong></div>
+      <div class="contact-row"><span>QQ 号</span><strong id="contactQQ"></strong></div>
+      <div class="contact-row" id="selectedRow" style="display:none;">
+        <span>已选壁纸</span><strong id="selectedText"></strong>
+      </div>
+      <p class="contact-note" id="contactNote"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="primary-btn" id="copyRequestBtn" style="display:none;">复制申请消息</button>
+        <button class="ghost-btn" id="closeContactBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="site-config.js"></script>
+  <script src="wallpapers-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

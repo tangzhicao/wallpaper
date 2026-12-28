@@ -1,0 +1,5 @@
+# Ignore Python cache & local-only helper files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
